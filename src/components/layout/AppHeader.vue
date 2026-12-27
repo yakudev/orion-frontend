@@ -10,7 +10,7 @@
     <div class="header__right">
       <div class="header__status">
         <span class="status-dot" />
-        <span class="status-label">gemini-2.5-flash</span>
+        <span class="status-label">Claude · Gemini</span>
       </div>
     </div>
   </header>
