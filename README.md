@@ -1,54 +1,45 @@
-# orion-frontend
+# Orion Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Web client for [Orion](https://github.com/yakudev/orion), a personal AI agent that records expenses and income from
+plain-language messages.
 
-## Recommended IDE Setup
+> **Status:** personal project at an early stage. Habits and career appear as "coming soon" and are not implemented.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## What it includes
 
-## Recommended Browser Setup
+- **Chat** with the agent, one session at a time.
+- **Weekly summary** with expenses, income and a breakdown by category.
+- **Memory** view to read and add the long-term facts the agent uses as context.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Tech stack
 
-## Type Support for `.vue` Imports in TS
+Vue 3 · TypeScript · Pinia · Vue Router · Axios · Vite · Vitest
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Run it locally
 
-## Customize configuration
+Start the [Orion API](https://github.com/yakudev/orion#run-it-locally) first. You need Node.js 20.19 or later, or 22.12 or later.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+git clone https://github.com/yakudev/orion-frontend.git
+cd orion-frontend
 npm install
+npm run dev        # http://localhost:5173
+npm run test:unit  # store tests
 ```
 
-### Compile and Hot-Reload for Development
+The client calls `http://localhost:3000` by default. Set `VITE_API_URL` to use another address.
 
-```sh
-npm run dev
+## Structure
+
+```
+src/
+├── api/          # HTTP client for the Orion API
+├── stores/       # Pinia stores: chat, finance and memory
+├── components/   # Chat, layout and memory components
+├── views/        # Chat and memory pages
+└── types/        # API types
 ```
 
-### Type-Check, Compile and Minify for Production
+## Author
 
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Built by [Yaku Mateo Guzmán](https://github.com/yakumateo).
